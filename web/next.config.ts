@@ -35,6 +35,7 @@ const config: NextConfig = {
     '@aztec/wallet-sdk',
     '@aztec/wallets',
     '@aztec/world-state',
+    '@aztec/noir-contracts.js',
   ],
 };
 

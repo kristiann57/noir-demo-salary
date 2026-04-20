@@ -6,30 +6,33 @@ use aztec::{
     },
 };
 
-// A single salary payment issued by an employer to an employee.
-// Multiple notes can accumulate; only the employee (owner) can nullify them.
 #[derive(Deserialize, Eq, Serialize)]
 #[note]
 pub struct SalaryNote {
-    pub amount:   Field,        // salary amount issued
-    pub employer: AztecAddress, // who issued this note (informational)
+    pub amount:   u128,
+    pub employer: AztecAddress,
 }
 
 impl Packable for SalaryNote {
     let N: u32 = 2;
 
     fn pack(self) -> [Field; Self::N] {
-        [self.amount, self.employer.to_field()]
+        [self.amount as Field, self.employer.to_field()]
     }
 
     fn unpack(packed: [Field; Self::N]) -> Self {
-        Self { amount: packed[0], employer: AztecAddress::from_field(packed[1]) }
+        Self { amount: packed[0] as u128, employer: AztecAddress::from_field(packed[1]) }
     }
 }
 
-// Returned by get_pending_balance: sum of unclaimed salary and note count.
 #[derive(Deserialize, Eq, Serialize)]
 pub struct BalanceInfo {
-    pub total: Field,
+    pub total: u128,
     pub count: Field,
+}
+
+#[derive(Deserialize, Eq, Serialize)]
+pub struct ChangeInfo {
+    pub count:        u8,
+    pub period_start: u64,
 }

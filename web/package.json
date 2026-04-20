@@ -10,6 +10,7 @@
   "dependencies": {
     "@aztec/accounts": "4.2.0",
     "@aztec/aztec.js": "4.2.0",
+    "@aztec/noir-contracts.js": "^4.2.0",
     "@aztec/wallets": "4.2.0",
     "next": "^15.3.0",
     "react": "^19.0.0",
