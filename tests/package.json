@@ -1,0 +1,18 @@
+{
+  "name": "shielded-credit-tests",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx/esm --test credit_line.test.ts"
+  },
+  "dependencies": {
+    "@aztec/accounts": "4.2.0",
+    "@aztec/aztec.js": "4.2.0",
+    "@aztec/wallets": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.19.0",
+    "typescript": "^5.0.0"
+  }
+}

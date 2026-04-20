@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-mono: 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Cascadia Code', monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    @apply bg-black text-zinc-100 antialiased;
+    font-family: var(--font-mono);
+  }
+
+  /* Hide number input arrows */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+  }
+  input[type='number'] { -moz-appearance: textfield; }
+}
+
+@layer utilities {
+  /* Subtle green glow for the vault card */
+  .shadow-vault {
+    box-shadow: 0 0 0 1px rgba(52,211,153,0.08), 0 0 40px rgba(52,211,153,0.04);
+  }
+  .shadow-emerald-glow {
+    box-shadow: 0 0 20px rgba(52,211,153,0.25);
+  }
+  /* Scanline texture */
+  .scanline {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up { animation: slideUp 0.3s ease-out; }
