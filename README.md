@@ -88,44 +88,27 @@ All accounts are loaded from Aztec's deterministic test account set:
 
 ### Prerequisites
 
-- Docker
-- Node.js 20+
+- Node.js 24+
 - Aztec sandbox running at `http://localhost:8080` (or set `PXE_URL`)
-
-### Start the Aztec sandbox
-
-```bash
-docker run -d --name aztec-dev -p 8080:8080 aztecprotocol/aztec:4.2.0
-```
 
 ### Start the web app
 
 ```bash
 cd web
 npm install
-PXE_URL=http://localhost:8080 npm run dev
+npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
 On first load the app deploys the Token and ShieldedPayroll contracts and mints the initial supply. This takes ~30 seconds. Contract addresses are saved to `web/.vault-state.json` so subsequent restarts are instant.
 
-### Reset for a fresh demo
-
-Delete the state file and restart the dev server:
-
-```bash
-rm web/.vault-state.json
-```
-
-The next page load redeploys everything from scratch with zero balances.
-
 ### Run integration tests
 
 ```bash
 cd tests
 npm install
-PXE_URL=http://localhost:8080 npm test
+npm test
 ```
 
 19 tests across NOTE mode, TOKEN mode, preference/rate-limiting, and deployment checks.
@@ -135,8 +118,9 @@ PXE_URL=http://localhost:8080 npm test
 ## Compiling the contract
 
 ```bash
-docker exec aztec-dev bash -c "cd /work/contract && aztec compile ."
-docker exec aztec-dev bash -c "aztec codegen /work/contract/target --outdir /work/web/src/artifacts"
+cd contract
+aztec compile .
+aztec codegen target --outdir ../web/src/artifacts
 ```
 
 ---
